@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APL Call</title>
+</head>
+
+<body>
+    <label>Task
+        <input id="task_name" type="text" placeholder="Enter Task Name">
+    </label>
+    <br><br>
+    <label>Status
+        <input id="status" list="txt" type="text" placeholder="Select Status">
+    </label>
+
+    <datalist id="txt">
+        <option value="Pending">
+        <option value="In Progress">
+        <option value="On Hold">
+        <option value="Completed">
+        <option value="Cancelled">
+    </datalist>
+    <br><br>
+
+    <button onclick="ApiTask">Click</button>
+
+    <script>
+        function ApiTask() {
+            let tastName = document.getElementById("task_name").value;
+            let status = document.getElementById("status").value;
+
+            fetch("http://127.0.0.1:8000/api/tasks", {
+                method: "post",
+                Headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({ task_name: taskName, status: status })
+            })
+                .then(Response => Response.json())
+                .then(data => {
+                    console.log(data);
+                    alert("Task Created Successfully!")
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                })
+        }
+    </script>
+</body>
+
+</html>

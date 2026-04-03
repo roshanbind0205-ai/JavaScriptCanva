@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+</head>
+
+<body>
+
+    <label>Task
+        <input id="task_name" type="text" placeholder="Enter task name..">
+    </label>
+
+    <br><br>
+
+    <label>Status
+        <input id="status" list="t1" type="text" placeholder="Select status.." />
+    </label>
+
+    <datalist id="t1">
+        <option value="Pending">
+        <option value="In Progress">
+        <option value="On Hold">
+        <option value="Completed">
+        <option value="Cancelled">
+    </datalist>
+
+    <br><br>
+
+    <button onclick="submitTask()">Submit</button>
+
+    <script>
+        function submitTask() {
+
+            let taskName = document.getElementById("task_name").value;
+            let status = document.getElementById("status").value;
+
+            fetch("http://127.0.0.1:8000/api/tasks", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ task_name: taskName, status: status })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    alert("Task created successfully!");
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                });
+        }
+    </script>
+
+</body>
+
+</html>
